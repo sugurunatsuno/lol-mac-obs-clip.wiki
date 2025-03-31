@@ -1,9 +1,9 @@
 # 🧪 Test Results
 
-_Last updated: 2025-03-31 05:50:06 UTC_
+_Last updated: 2025-03-31 13:22:07 UTC_
 
 
-```
+
 ============================= test session starts ==============================
 platform darwin -- Python 3.13.2, pytest-8.3.5, pluggy-1.5.0
 rootdir: /Users/suguru/Runner/actions-runner/_work/lol-mac-obs-clip/lol-mac-obs-clip
@@ -39,7 +39,7 @@ _______________________ test_get_obs_connection_success ________________________
 >       assert result.is_ok()
 E       assert False
 E        +  where False = is_ok()
-E        +    where is_ok = <utils.result.Result object at 0x105ae17f0>.is_ok
+E        +    where is_ok = <utils.result.Result object at 0x10550d7f0>.is_ok
 
 src/tests/test_obs_client.py:20: AssertionError
 ----------------------------- Captured stdout call -----------------------------
@@ -63,7 +63,7 @@ ______________________ test_trigger_replay_buffer_success ______________________
 >       assert result.is_ok()
 E       assert False
 E        +  where False = is_ok()
-E        +    where is_ok = <utils.result.Result object at 0x1071ddf30>.is_ok
+E        +    where is_ok = <utils.result.Result object at 0x106f0df30>.is_ok
 
 src/tests/test_obs_client.py:44: AssertionError
 ----------------------------- Captured stdout call -----------------------------
@@ -85,7 +85,7 @@ ______________________ test_trigger_replay_buffer_failure ______________________
 >       assert "Send failed" in result.unwrap_err()
 E       assert 'Send failed' in "object AsyncMock can't be used in 'await' expression"
 E        +  where "object AsyncMock can't be used in 'await' expression" = unwrap_err()
-E        +    where unwrap_err = <utils.result.Result object at 0x105a884d0>.unwrap_err
+E        +    where unwrap_err = <utils.result.Result object at 0x1053684d0>.unwrap_err
 
 src/tests/test_obs_client.py:60: AssertionError
 ----------------------------- Captured stdout call -----------------------------
@@ -94,7 +94,7 @@ src/tests/test_obs_client.py:60: AssertionError
 ERROR    lol-replay:obs_client.py:35 ❌ OBS接続またはIdentifyエラー: object AsyncMock can't be used in 'await' expression
 ___________________ test_get_active_player_name_api_failure ____________________
 
-mock_get = <MagicMock name='get' id='4415247360'>
+mock_get = <MagicMock name='get' id='4412314624'>
 
     @patch("lol_api.player.requests.get", side_effect=Exception("No connection"))
     def test_get_active_player_name_api_failure(mock_get):
@@ -106,7 +106,7 @@ mock_get = <MagicMock name='get' id='4415247360'>
 >       assert result.is_none()
 E       assert False
 E        +  where False = is_none()
-E        +    where is_none = <utils.option.Option object at 0x1072a9d30>.is_none
+E        +    where is_none = <utils.option.Option object at 0x106fa5d30>.is_none
 
 src/tests/test_player.py:42: AssertionError
 =============================== warnings summary ===============================
@@ -155,15 +155,14 @@ TOTAL                                  508     65    87%
 =========================== short test summary info ============================
 FAILED src/tests/test_obs_client.py::test_get_obs_connection_success - assert False
  +  where False = is_ok()
- +    where is_ok = <utils.result.Result object at 0x105ae17f0>.is_ok
+ +    where is_ok = <utils.result.Result object at 0x10550d7f0>.is_ok
 FAILED src/tests/test_obs_client.py::test_trigger_replay_buffer_success - assert False
  +  where False = is_ok()
- +    where is_ok = <utils.result.Result object at 0x1071ddf30>.is_ok
+ +    where is_ok = <utils.result.Result object at 0x106f0df30>.is_ok
 FAILED src/tests/test_obs_client.py::test_trigger_replay_buffer_failure - assert 'Send failed' in "object AsyncMock can't be used in 'await' expression"
  +  where "object AsyncMock can't be used in 'await' expression" = unwrap_err()
- +    where unwrap_err = <utils.result.Result object at 0x105a884d0>.unwrap_err
+ +    where unwrap_err = <utils.result.Result object at 0x1053684d0>.unwrap_err
 FAILED src/tests/test_player.py::test_get_active_player_name_api_failure - assert False
  +  where False = is_none()
- +    where is_none = <utils.option.Option object at 0x1072a9d30>.is_none
-=================== 4 failed, 24 passed, 3 warnings in 2.23s ===================
-```
+ +    where is_none = <utils.option.Option object at 0x106fa5d30>.is_none
+=================== 4 failed, 24 passed, 3 warnings in 2.29s ===================

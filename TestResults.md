@@ -3,7 +3,7 @@
 _Last updated: 2025-03-31 05:50:06 UTC_
 
 
-
+```
 ============================= test session starts ==============================
 platform darwin -- Python 3.13.2, pytest-8.3.5, pluggy-1.5.0
 rootdir: /Users/suguru/Runner/actions-runner/_work/lol-mac-obs-clip/lol-mac-obs-clip
@@ -166,3 +166,4 @@ FAILED src/tests/test_player.py::test_get_active_player_name_api_failure - asser
  +  where False = is_none()
  +    where is_none = <utils.option.Option object at 0x1072a9d30>.is_none
 =================== 4 failed, 24 passed, 3 warnings in 2.23s ===================
+```
